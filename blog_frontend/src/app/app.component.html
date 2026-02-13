@@ -1,0 +1,26 @@
+<div class="container">
+  <h2>Blog Application</h2>
+
+  <input [(ngModel)]="title" placeholder="Title">
+  <br><br>
+
+  <textarea [(ngModel)]="content" placeholder="Content"></textarea>
+  <br><br>
+
+  <button (click)="saveBlog()">
+    {{ editId === null ? 'Add Blog' : 'Update Blog' }}
+  </button>
+
+  <hr>
+
+  <h3>All Blogs</h3>
+
+  <ul>
+    <li *ngFor="let b of blogs">
+      <b>{{ b.title }}</b> - {{ b.content }}
+      <br>
+      <button (click)="editBlog(b)">Edit</button>
+      <button (click)="deleteBlog(b.id!)">Delete</button>
+    </li>
+  </ul>
+</div>
